@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "Universal Accessibility Agent",
+  "version": "1.0",
+  "description": "Multi-modal web accessibility agent to help blind, deaf, and cognitively impaired users navigate the web.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tts"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "domParser.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ]
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html"
+  },
+  "commands": {
+    "toggle-agent": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+9",
+        "mac": "Command+Shift+9"
+      },
+      "description": "Toggle the Universal Accessibility Agent"
+    },
+    "toggle-microphone": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+0",
+        "mac": "Command+Shift+0"
+      },
+      "description": "Toggle microphone input for Universal Accessibility Agent"
+    }
+  }
+}

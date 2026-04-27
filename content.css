@@ -1,0 +1,206 @@
+/* Styles for the injected agent UI */
+#uaa-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 380px;
+  height: 500px;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+  z-index: 2147483647;
+  /* Max z-index to stay on top */
+  display: flex;
+  flex-direction: column;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow: hidden;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#uaa-header {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: #ffffff;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.uaa-title {
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+}
+
+#uaa-close {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 20px;
+  line-height: 1;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+#uaa-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+#uaa-chat {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  background-color: transparent;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.uaa-message {
+  padding: 12px 16px;
+  border-radius: 12px;
+  line-height: 1.5;
+  max-width: 85%;
+}
+
+.uaa-system-message {
+  background-color: #f3f4f6;
+  color: #1f2937;
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+.uaa-user-message {
+  background-color: #4f46e5;
+  color: #ffffff;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+#uaa-input-area {
+  display: flex;
+  padding: 16px;
+  background-color: #ffffff;
+  border-top: 1px solid #e5e7eb;
+  gap: 8px;
+}
+
+#uaa-text-input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 24px;
+  font-size: 14px;
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#uaa-text-input:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+
+#uaa-send-btn,
+#uaa-voice-btn {
+  border: none;
+  border-radius: 20px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+}
+
+#uaa-send-btn {
+  background-color: #4f46e5;
+  padding: 0 16px;
+}
+
+#uaa-send-btn:hover {
+  opacity: 0.9;
+}
+
+#uaa-voice-btn,
+#uaa-reading-mode-btn {
+  background-color: #ef4444;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+#uaa-reading-mode-btn {
+  background-color: #6366f1;
+  /* purple-indigo */
+}
+
+#uaa-voice-btn:hover,
+#uaa-reading-mode-btn:hover {
+  opacity: 0.9;
+}
+
+#uaa-send-btn:active,
+#uaa-voice-btn:active,
+#uaa-reading-mode-btn:active {
+  transform: scale(0.95);
+}
+
+/* --- High Contrast Reading Mode Overlay Styles --- */
+body.uaa-reading-mode {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+body.uaa-reading-mode * {
+  background-color: transparent !important;
+  color: inherit !important;
+  font-family: 'Inter', -apple-system, sans-serif !important;
+  border-color: #666 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  background-image: none !important;
+}
+
+body.uaa-reading-mode p,
+body.uaa-reading-mode h1,
+body.uaa-reading-mode h2,
+body.uaa-reading-mode h3,
+body.uaa-reading-mode article,
+body.uaa-reading-mode section {
+  max-width: 800px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  line-height: 1.6 !important;
+  font-size: var(--uaa-font-scale, 110%) !important;
+}
+
+body.uaa-reading-mode img,
+body.uaa-reading-mode video,
+body.uaa-reading-mode canvas,
+body.uaa-reading-mode svg,
+body.uaa-reading-mode iframe {
+  display: none !important;
+  /* Visual simplification */
+}
+
+body.uaa-reading-mode a {
+  color: #ffd700 !important;
+  /* High contrast yellow for links */
+  text-decoration: underline !important;
+}
